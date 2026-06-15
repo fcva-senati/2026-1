@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 
 class PostController extends Controller
@@ -18,5 +19,16 @@ class PostController extends Controller
     public function create() {
         
         return Inertia::render('Post/Create');
+    }
+
+    public function store(Request $request) {
+
+        $request->request->add(['user_id' => Auth::user()->id]);
+
+        //return $request->all();
+
+        $post = Post::create($request->all());
+
+        return redirect()->route('post.index')->with('success', 'registrado!');
     }
 }

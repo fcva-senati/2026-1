@@ -31,4 +31,23 @@ class PostController extends Controller
 
         return redirect()->route('post.index')->with('success', 'registrado!');
     }
+
+    public function edit(int $id) {
+
+        $post = Post::findOrFail($id);
+
+        return Inertia::render('Post/Edit', ['post'=> $post]);
+    }
+
+    public function update(Request $request) { 
+
+        $post = Post::findOrFail($request->id);
+
+        $post->update([
+            'titulo' => $request->titulo,
+            'contenido'=> $request->contenido,
+        ]);
+
+        return redirect()->route('post.index')->with('success', 'registrado!');
+    }
 }

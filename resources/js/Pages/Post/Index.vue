@@ -1,12 +1,29 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 
 defineProps({
     posts: {
         type: Object
     }
 })
+
+const form = useForm({
+    id: ''
+})
+
+const editar = (id) => {
+
+    form.id = id
+
+    const ruta = route('post.edit', form.id)
+
+    form.get(ruta, {
+        onSuccess: (response) => {
+            
+        }
+    })
+}
 
 </script>
 
@@ -50,8 +67,18 @@ defineProps({
                                             {{ post.contenido }}
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                            <a href="#" class="text-indigo-600 hover:text-indigo-900 mr-3">Editar</a>
-                                            <button class="text-red-600 hover:text-red-900">Eliminar</button>
+                                            
+                                            <Link
+                                                type="button"
+                                                @click.prevent="editar(post.id)"
+                                                class="text-indigo-600 hover:text-indigo-900 mr-3">
+                                                Editar
+                                            </Link>
+
+
+                                            <button class="text-red-600 hover:text-red-900">
+                                                Eliminar
+                                            </button>
                                         </td>
                                     </tr>
                                     
